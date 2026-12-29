@@ -9,6 +9,8 @@
  * React Native mock for Node.js benchmarks
  */
 
+import AnimatedNode, { createAnimatedNode } from './AnimatedNode';
+
 export const AccessibilityInfo = {
   addEventListener: () => ({
     remove: () => {}
@@ -17,6 +19,7 @@ export const AccessibilityInfo = {
 };
 
 export const Animated = {
+  Node: AnimatedNode,
   createAnimatedComponent(c) {
     return c;
   },
@@ -25,7 +28,7 @@ export const Animated = {
   Text: 'Animated.Text',
   Value: () => {
     return {
-      interpolate: (value) => value
+      interpolate: (value) => createAnimatedNode(value)
     };
   },
   timing: () => {

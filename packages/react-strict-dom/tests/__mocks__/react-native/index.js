@@ -5,12 +5,17 @@
  * LICENSE file in the root directory of this source tree.
  */
 
+import AnimatedNode, {
+  createAnimatedNode
+} from './Libraries/Animated/nodes/AnimatedNode';
+
 export const AccessibilityInfo = {
   addEventListener: jest.fn().mockReturnValue({ remove: jest.fn() }),
   isReduceMotionEnabled: jest.fn().mockReturnValue(Promise.resolve(false))
 };
 
 export const Animated = {
+  Node: AnimatedNode,
   createAnimatedComponent(Component) {
     return `Animated.${Component}`;
   },
@@ -19,7 +24,9 @@ export const Animated = {
   Text: 'Animated.Text',
   Value: jest.fn(() => {
     return {
-      interpolate: jest.fn().mockImplementation((value) => value)
+      interpolate: jest
+        .fn()
+        .mockImplementation((value) => createAnimatedNode(value))
     };
   }),
   timing: jest.fn(() => {

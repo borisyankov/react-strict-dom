@@ -218,6 +218,7 @@ exports[`<html.*> (native polyfills) polyfills: layout default flex layout: flex
 
 exports[`<html.*> (native polyfills) polyfills: props <button> "disabled" prop 1`] = `
 <Pressable
+  accessible={true}
   disabled={true}
   focusable={false}
   ref={[Function]}
