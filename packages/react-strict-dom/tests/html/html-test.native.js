@@ -205,6 +205,14 @@ describe('<html.*> (native polyfills)', () => {
         ).toBe(false);
       });
 
+      test('"aria-description" prop', () => {
+        let root;
+        act(() => {
+          root = create(<html.button aria-description="Opens a dialog" />);
+        });
+        expect(root.toJSON().props.accessibilityHint).toBe('Opens a dialog');
+      });
+
       test('"dir" prop', () => {
         ['auto', 'ltr', 'rtl'].forEach((dir) => {
           let block, text;

@@ -80,6 +80,7 @@ function applyHtmlProps(
     'aria-busy': ariaBusy,
     'aria-checked': ariaChecked,
     'aria-current': ariaCurrent,
+    'aria-description': ariaDescription,
     'aria-disabled': ariaDisabled,
     'aria-expanded': ariaExpanded,
     'aria-hidden': ariaHidden,
@@ -141,6 +142,9 @@ function applyHtmlProps(
     nativeProps.children = children;
   }
 
+  if (ariaDescription != null) {
+    nativeProps.accessibilityHint = ariaDescription;
+  }
   if (ariaHidden != null) {
     nativeProps.accessibilityElementsHidden = ariaHidden;
     if (ariaHidden === true) {
