@@ -354,15 +354,6 @@ exports[`css.create() properties fontSize 1`] = `
 }
 `;
 
-exports[`css.create() properties fontSize scaling fontScale:2 1`] = `
-{
-  "boxSizing": "content-box",
-  "fontSize": 80,
-  "overflow": "visible",
-  "position": "static",
-}
-`;
-
 exports[`css.create() properties fontVariant 1`] = `
 {
   "boxSizing": "content-box",

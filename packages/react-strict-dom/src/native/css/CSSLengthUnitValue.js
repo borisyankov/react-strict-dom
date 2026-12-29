@@ -26,7 +26,6 @@ const LENGTH_REGEX = new RegExp(
 );
 
 type ResolvePixelValueOptions = Readonly<{
-  fontScale: number | void,
   inheritedFontSize: ?number,
   viewportHeight: number,
   viewportScale: number,
