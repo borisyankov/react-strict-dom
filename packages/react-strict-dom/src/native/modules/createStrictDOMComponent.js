@@ -91,7 +91,7 @@ function applyViewProps(
   nativeProps: ReactNativeProps,
   tagName: string,
   isPressable: boolean,
-  disabled: boolean,
+  disabled: ?boolean,
   elementRef: CallbackRef<HostInstance>,
   displayInsideValue: 'flow' | 'flex'
 ): 'flow' | 'flex' {
@@ -113,9 +113,15 @@ function applyViewProps(
 
   // Component-specific props
 
-  if (isPressable && disabled) {
-    nativeProps.disabled = true;
-    nativeProps.focusable = false;
+  // Android only re-enables a Pressable if `disabled` is explicitly reset to
+  // `false`. Leave it unset for elements that never opt into `disabled`.
+  if (isPressable) {
+    if (disabled === true) {
+      nativeProps.disabled = true;
+      nativeProps.focusable = false;
+    } else if (disabled === false) {
+      nativeProps.disabled = false;
+    }
   }
 
   nativeProps.ref = elementRef;
@@ -229,7 +235,7 @@ export function createStrictDOMComponent<T, P extends StrictProps>(
       nativeProps,
       tagName,
       NativeComponent === ReactNative.Pressable,
-      props.disabled === true,
+      props.disabled,
       elementRef,
       displayInsideValue
     );
